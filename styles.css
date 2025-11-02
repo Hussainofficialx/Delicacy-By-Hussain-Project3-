@@ -1,0 +1,360 @@
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #c7b08b;
+  font-family: 'Poppins', sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 100px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+/* 🌟 Fading animation base */
+.fade-section {
+  opacity: 0;
+  transform: translateY(60px);
+  transition: opacity 1.2s ease-out, transform 1.2s ease-out;
+}
+.fade-section.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* NAVBAR */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(0,0,0,0.7);
+  backdrop-filter: blur(6px);
+  padding: 15px 0;
+  z-index: 999;
+}
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1100px;
+  margin: auto;
+  padding: 0 20px;
+}
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 30px;
+}
+.nav-links a {
+  color: #fff7e6;
+  text-decoration: none;
+  position: relative;
+}
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: #f4e1b3;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.3s ease;
+}
+.nav-links a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+.huss {
+  width: 80px;
+  border-radius: 50%;
+}
+
+/* HOME */
+#home {
+  background: #c7b08b;
+  text-align: center;
+}
+.h1first {
+  font-family: 'Lobster', cursive;
+  font-size: 3rem;
+  color: #3e2f23;
+  margin-bottom: 30px;
+}
+.food-image {
+  width: 320px;
+  border-radius: 200px;
+  transition: transform 0.6s ease;
+}
+.food-image:hover {
+  transform: scale(1.05);
+}
+
+/* MENU */
+#Menu {
+  background: #b79368;
+  color: #fff;
+}
+.sechead {
+  font-family: "Lobster", cursive;
+  font-size: 2.8rem;
+  margin-bottom: 40px;
+}
+.maindiv2 {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+.sec2 {
+  background: rgba(255,255,255,0.1);
+  padding: 20px;
+  border-radius: 10px;
+}
+.foodclass {
+  height: 180px;
+  width: 200px;
+  border-radius: 15px;
+  transition: all 0.6s ease;
+}
+.foodclass:hover {
+  transform: scale(1.15);
+}
+
+/* ABOUT */
+#About1 {
+  background: #a67b5b;
+}
+.abthead {
+  font-family: "Lobster", cursive;
+  font-size: 2.8rem;
+  margin-bottom: 30px;
+}
+.abtdiv {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  text-align: justify;
+}
+.imgchef {
+  width: 250px;
+  border-radius: 20px;
+}
+
+/* CONTACT */
+#contact {
+  background: #d3b58b;
+}
+.form-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  flex-wrap: wrap;
+}
+.form-container {
+  background: #a67b5b;
+  padding: 40px;
+  border-radius: 20px;
+  color: #fff;
+  width: 380px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+form input, form textarea {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #f5e6cc;
+}
+form button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  background: #3e2f23;
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+form button:hover {
+  background: #7b4f2f;
+}
+.location-container {
+  color: #3e2f23;
+  font-weight: 600;
+}
+
+/* FOOTER */
+footer {
+  background-color: #3e2f23;
+  color: #fff;
+  text-align: center;
+  padding: 15px 0;
+  font-size: 14px;
+}
+/* =========================
+   📱 RESPONSIVE DESIGN
+   ========================= */
+
+/* --- Large Tablets (≤1200px) --- */
+@media (max-width: 1200px) {
+  .nav-container {
+    max-width: 90%;
+    padding: 0 10px;
+  }
+  .h1first {
+    font-size: 2.5rem;
+  }
+  .food-image {
+    width: 270px;
+  }
+  .abtdiv {
+    flex-direction: column;
+    text-align: center;
+  }
+  .imgchef {
+    width: 220px;
+  }
+}
+
+/* --- Tablets (≤992px) --- */
+@media (max-width: 992px) {
+  nav {
+    padding: 10px 0;
+  }
+
+  .nav-links {
+    gap: 20px;
+  }
+
+  .maindiv2 {
+    gap: 20px;
+  }
+
+  .sec2 {
+    width: 45%;
+  }
+
+  .abtdiv {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .form-page {
+    flex-direction: column;
+    gap: 30px;
+  }
+
+  .form-container, .location-container {
+    width: 90%;
+    text-align: center;
+  }
+
+  .imgchef {
+    width: 200px;
+  }
+}
+
+/* --- Mobile Landscape (≤768px) --- */
+@media (max-width: 768px) {
+  .nav-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+  }
+
+  .h1first {
+    font-size: 2rem;
+  }
+
+  .food-image {
+    width: 230px;
+  }
+
+  .sechead, .abthead {
+    font-size: 2.2rem;
+  }
+
+  .maindiv2 {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .sec2 {
+    width: 80%;
+  }
+
+  .form-container {
+    width: 90%;
+  }
+
+  .abtdiv {
+    padding: 0 15px;
+  }
+}
+
+/* --- Mobile Portrait (≤480px) --- */
+@media (max-width: 480px) {
+  body {
+    font-size: 14px;
+  }
+
+  nav img.huss {
+    width: 60px;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+
+  .nav-links a {
+    font-size: 14px;
+  }
+
+  .h1first {
+    font-size: 1.8rem;
+  }
+
+  .food-image {
+    width: 200px;
+  }
+
+  .sec2 {
+    width: 90%;
+    padding: 15px;
+  }
+
+  .foodclass {
+    width: 100%;
+    height: auto;
+  }
+
+  .imgchef {
+    width: 180px;
+  }
+
+  .form-container, .location-container {
+    width: 100%;
+  }
+
+  footer {
+    font-size: 12px;
+    padding: 10px 0;
+  }
+}
